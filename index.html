@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamburgueria Rustic Burguer • Cariacica - ES</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Fixo -->
+    <header class="header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="brand-logo" aria-label="R x B Logo">
+                    <svg viewBox="0 0 100 100" width="44" height="44">
+                        <circle cx="50" cy="50" r="46" fill="none" stroke="#F59E0B" stroke-width="4"/>
+                        <circle cx="50" cy="50" r="38" fill="#181818"/>
+                        <text x="50" y="44" font-family="'Bebas Neue', sans-serif" font-size="28" fill="#F8F8F8" text-anchor="middle">R x B</text>
+                        <text x="50" y="65" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" fill="#F59E0B" text-anchor="middle" font-weight="700" letter-spacing="1">CARIACICA</text>
+                    </svg>
+                </div>
+                <div class="brand-info">
+                    <h1>Rustic Burguer</h1>
+                    <p class="brand-sub">Prolar • Cariacica - ES</p>
+                    <span class="status-badge"><span class="dot"></span> Aberto • 18:30 às 23:30</span>
+                </div>
+            </div>
+            <button class="cart-btn" id="openCartBtn" aria-label="Abrir Carrinho">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+                <span class="cart-text">Carrinho</span>
+                <span class="cart-count" id="cartCountBadge">0</span>
+            </button>
+        </div>
+        
+        <!-- Abas de Categoria -->
+        <nav class="categories-nav" aria-label="Categorias do Cardápio">
+            <div class="categories-container" id="categoriesContainer">
+                <button class="cat-btn active" data-category="todos">Todos</button>
+                <button class="cat-btn" data-category="artesanais">Artesanais</button>
+                <button class="cat-btn" data-category="smash">Smash</button>
+                <button class="cat-btn" data-category="acompanhamentos">Acompanhamentos</button>
+                <button class="cat-btn" data-category="bebidas">Bebidas</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <section class="menu-section">
+            <div class="section-header">
+                <h2>Cardápio Digital</h2>
+                <p>Escolha seus itens favoritos e monte seu pedido artesanal.</p>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Gerado dinamicamente via script.js -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Barra Inferior Fixa para Dispositivos Móveis e Desktop -->
+    <div class="floating-bar" id="floatingBar">
+        <div class="floating-content">
+            <div class="floating-info">
+                <span id="floatingItemCount">0 itens</span>
+                <strong id="floatingTotalPrice">R$ 0,00</strong>
+            </div>
+            <button class="floating-btn" id="floatingCartBtn">
+                Ver Carrinho & Finalizar
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal de Checkout / Carrinho (3 Passos) -->
+    <div class="modal-backdrop" id="checkoutModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="step-indicators">
+                    <span class="step-indicator active" id="indicatorStep1">1. Sacola</span>
+                    <span class="step-indicator" id="indicatorStep2">2. Entrega</span>
+                    <span class="step-indicator" id="indicatorStep3">3. Pagamento</span>
+                </div>
+                <button class="modal-close" id="closeModalBtn" aria-label="Fechar Modal">&times;</button>
+            </div>
+
+            <!-- PASSO 1: SACOLA -->
+            <div class="modal-step active" id="modalStep1">
+                <h3>Sua Sacola</h3>
+                <div class="cart-items-list" id="cartItemsList">
+                    <!-- Itens do carrinho -->
+                </div>
+                <div class="cart-summary">
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <strong id="subtotalPrice">R$ 0,00</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Taxa de Entrega</span>
+                        <strong id="deliveryFeeSummary">R$ 5,00</strong>
+                    </div>
+                    <div class="summary-line total">
+                        <span>Total do Pedido</span>
+                        <strong id="totalPrice">R$ 0,00</strong>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-primary" id="goToStep2Btn">Continuar para Entrega</button>
+                </div>
+            </div>
+
+            <!-- PASSO 2: CADASTRO / ENDEREÇO -->
+            <div class="modal-step" id="modalStep2">
+                <h3>Dados de Entrega ou Retirada</h3>
+                <form id="deliveryForm" class="form-grid">
+                    <div class="form-group full">
+                        <label>Tipo de Atendimento</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="orderType" value="delivery" checked>
+                                <span>Entrega (Delivery • R$ 5,00)</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="orderType" value="pickup">
+                                <span>Retirar no Local (Prolar • R$ 0,00)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientName">Seu Nome *</label>
+                        <input type="text" id="clientName" required placeholder="Ex: João Silva">
+                    </div>
+                    <div class="form-group">
+                        <label for="clientPhone">WhatsApp / Telefone *</label>
+                        <input type="tel" id="clientPhone" required placeholder="(27) 99999-9999">
+                    </div>
+                    <div class="form-group delivery-field">
+                        <label for="clientNeighborhood">Bairro *</label>
+                        <input type="text" id="clientNeighborhood" value="Prolar" placeholder="Seu bairro">
+                    </div>
+                    <div class="form-group delivery-field full">
+                        <label for="clientAddress">Rua e Número *</label>
+                        <input type="text" id="clientAddress" placeholder="Ex: Rua Principal, 123">
+                    </div>
+                </form>
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="backToStep1Btn">Voltar</button>
+                    <button class="btn-primary" id="goToStep3Btn">Ir para Pagamento</button>
+                </div>
+            </div>
+
+            <!-- PASSO 3: PAGAMENTO + PIX -->
+            <div class="modal-step" id="modalStep3">
+                <h3>Forma de Pagamento</h3>
+                <div class="payment-methods">
+                    <label class="payment-card">
+                        <input type="radio" name="paymentMethod" value="Pix" checked>
+                        <div class="payment-info">
+                            <strong>Pix (Instantâneo)</strong>
+                            <p>Chave Pix oficial com confirmação ágil</p>
+                        </div>
+                    </label>
+                    <label class="payment-card">
+                        <input type="radio" name="paymentMethod" value="Cartao na Entrega">
+                        <div class="payment-info">
+                            <strong>Cartão na Entrega</strong>
+                            <p>Débito ou Crédito via maquininha</p>
+                        </div>
+                    </label>
+                    <label class="payment-card">
+                        <input type="radio" name="paymentMethod" value="Dinheiro">
+                        <div class="payment-info">
+                            <strong>Dinheiro</strong>
+                            <p>Pagamento em espécie</p>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Bloco Pix -->
+                <div class="pix-box" id="pixBoxContainer">
+                    <div class="pix-title">Chave Pix (CNPJ / Celular):</div>
+                    <div class="pix-key-row">
+                        <input type="text" id="pixKeyInput" value="27995143404" readonly>
+                        <button class="btn-copy" id="copyPixBtn">Copiar Chave Pix</button>
+                    </div>
+                    <p class="pix-instruction">Escaneie pelo app do seu banco ou cole a chave Pix. O pedido será confirmado após o envio no WhatsApp.</p>
+                </div>
+
+                <!-- Bloco Troco -->
+                <div class="change-box" id="changeBoxContainer" style="display: none;">
+                    <label for="changeInput">Troco para quanto?</label>
+                    <input type="text" id="changeInput" placeholder="Ex: R$ 50,00 ou Não preciso de troco">
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="backToStep2Btn">Voltar</button>
+                    <button class="btn-whatsapp" id="finalizeWhatsAppBtn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.124-.669-1.612-.916-2.207-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                        Finalizar Pedido no WhatsApp
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Script Principal -->
+    <script src="script.js"></script>
+</body>
+</html>
